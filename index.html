@@ -2189,5 +2189,95 @@
   });
 })();
 </script>
+<!-- Brand click effect: "market rally" burst from the L mark -->
+<style>
+  .fx-bit { position: fixed; left: 0; top: 0; z-index: 200; pointer-events: none; will-change: transform, opacity;
+    font-family: "Instrument Sans", system-ui, sans-serif; font-weight: 600; line-height: 1; }
+  .fx-candle { width: 6px; border-radius: 1.5px; position: fixed; }
+  .fx-candle::before { content: ''; position: absolute; left: 50%; top: -35%; bottom: -35%; width: 1.5px; transform: translateX(-50%); background: inherit; opacity: .8; }
+  .fx-ticker { position: fixed; z-index: 200; pointer-events: none; white-space: nowrap;
+    padding: .3rem .75rem; border-radius: 999px; font-size: .82rem; font-weight: 600; letter-spacing: .04em;
+    background: var(--ink); color: var(--bg); box-shadow: 0 8px 24px -8px rgba(0,0,0,.35); }
+  .fx-ticker b { color: #2BB673; font-weight: 600; }
+</style>
+<script>
+(function () {
+  var brand = document.querySelector('header.bar a.brand');
+  if (!brand) return;
+  var mark = brand.querySelector('.mark');
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var UP = '#2BB673', DOWN = '#E5484D';
+  var gain = 0, ticker = null, tickerTimer = null;
+
+  function accent() {
+    return getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#57068C';
+  }
+
+  function showTicker() {
+    gain += 1 + Math.random() * 4;
+    if (!ticker) { ticker = document.createElement('div'); ticker.className = 'fx-ticker'; document.body.appendChild(ticker); }
+    ticker.innerHTML = 'LUKE <b>&#9650; +' + gain.toFixed(2) + '%</b>' + (gain > 20 ? ' &middot; all-time high' : '');
+    var r = brand.getBoundingClientRect();
+    ticker.style.left = r.left + 'px';
+    ticker.style.top = (r.bottom + 10) + 'px';
+    clearTimeout(tickerTimer);
+    if (ticker.animate) ticker.animate([{ opacity: 0, transform: 'translateY(-6px) scale(.96)' }, { opacity: 1, transform: 'none' }], { duration: 220, easing: 'ease-out', fill: 'forwards' });
+    tickerTimer = setTimeout(function () {
+      var t = ticker; ticker = null;
+      if (t.animate) t.animate([{ opacity: 1 }, { opacity: 0, transform: 'translateY(-6px)' }], { duration: 300, fill: 'forwards' }).onfinish = function () { t.remove(); };
+      else t.remove();
+    }, 1700);
+  }
+
+  function burst(cx, cy) {
+    var bits = [], n = 26, acc = accent();
+    for (var i = 0; i < n; i++) {
+      var el = document.createElement('div'), kind = Math.random();
+      el.className = 'fx-bit';
+      if (kind < 0.4) {
+        var up = Math.random() < 0.8;
+        el.className += ' fx-candle';
+        el.style.height = (10 + Math.random() * 18) + 'px';
+        el.style.background = up ? UP : DOWN;
+      } else if (kind < 0.75) {
+        el.textContent = '\u25B2'; el.style.color = UP; el.style.fontSize = (10 + Math.random() * 10) + 'px';
+      } else {
+        el.textContent = Math.random() < 0.5 ? '$' : '%'; el.style.color = acc; el.style.fontSize = (14 + Math.random() * 10) + 'px';
+      }
+      document.body.appendChild(el);
+      var ang = -Math.PI / 2 + (Math.random() - 0.5) * Math.PI * 1.1;
+      var sp = 5 + Math.random() * 7;
+      bits.push({ el: el, x: cx, y: cy, vx: Math.cos(ang) * sp + 2.2, vy: Math.sin(ang) * sp, r: Math.random() * 40 - 20, vr: (Math.random() - 0.5) * 14 });
+    }
+    var start = performance.now(), last = start, life = 1200;
+    (function step(now) {
+      var k = Math.min((now - last) / 16.7, 3); last = now;
+      var t = (now - start) / life;
+      for (var i = 0; i < bits.length; i++) {
+        var b = bits[i];
+        b.vy += 0.28 * k; b.vx *= Math.pow(0.985, k);
+        b.x += b.vx * k; b.y += b.vy * k; b.r += b.vr * k;
+        b.el.style.transform = 'translate(' + b.x + 'px,' + b.y + 'px) translate(-50%,-50%) rotate(' + b.r + 'deg)';
+        b.el.style.opacity = String(Math.max(0, 1 - t * t));
+      }
+      if (t < 1) requestAnimationFrame(step);
+      else bits.forEach(function (b) { b.el.remove(); });
+    })(start);
+  }
+
+  brand.addEventListener('click', function () {
+    showTicker();
+    if (reduce || !mark) return;
+    var r = mark.getBoundingClientRect();
+    burst(r.left + r.width / 2, r.top + r.height / 2);
+    if (mark.animate) mark.animate([
+      { transform: 'perspective(200px) rotateY(0) scale(1)' },
+      { transform: 'perspective(200px) rotateY(180deg) scale(1.25)', offset: 0.5 },
+      { transform: 'perspective(200px) rotateY(360deg) scale(1)' }
+    ], { duration: 650, easing: 'cubic-bezier(.3,.7,.3,1)' });
+  });
+})();
+</script>
+
 </body>
 </html>
