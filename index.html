@@ -877,7 +877,7 @@
           <p class="fsub">Valuing America's defense industry</p>
           <p>An independent study of how geopolitics, public sentiment and defense budgets shape the valuations of five major U.S. defense contractors. Each company gets a five-year DCF, a comparable-company valuation, three investment theses, key risks and a dated price target.</p>
           <ul class="tracker" aria-label="Company research progress">
-            <li class="done"><a href="#noc-pitch" aria-label="Read the Northrop Grumman pitch"><b class="ptname">Northrop Grumman<svg class="ptspark" viewBox="0 0 120 28" aria-hidden="true"><line x1="0" y1="4" x2="120" y2="4"/><path d="M2 25 L14 21 L24 23 L36 16 L46 18 L58 12 L70 14 L82 8 L94 10 L106 6 L116 4"/><circle cx="116" cy="4" r="2.6"/></svg></b><span>NOC</span><em>Buy · PT $698.83</em><strong class="tdone">Completed</strong></a></li>
+            <li class="done"><a href="#noc-pitch" aria-label="Read the Northrop Grumman pitch"><b>Northrop Grumman</b><span>NOC</span><em>Buy · PT $698.83</em><strong class="tdone">Completed</strong></a></li>
             <li><b>Lockheed Martin</b><span>LMT</span><em>Planned</em></li>
             <li><b>General Dynamics</b><span>GD</span><em>Planned</em></li>
             <li><b>RTX Corporation</b><span>RTX</span><em>Planned</em></li>
@@ -2281,19 +2281,6 @@
 
 
 <style>
-  .ptname { display: flex; align-items: center; gap: 0.75rem; min-width: 0; }
-  .ptspark { flex: 0 1 7.5rem; min-width: 0; height: 1.75rem; margin-left: auto; opacity: 0; transition: opacity .2s ease; overflow: visible; }
-  .ptspark line { stroke: #1A7A43; stroke-width: 1; stroke-dasharray: 3 3; opacity: .55; }
-  .ptspark path { fill: none; stroke: #1A7A43; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; stroke-dasharray: 150; stroke-dashoffset: 150; }
-  .ptspark circle { fill: #1A7A43; opacity: 0; }
-  :root[data-theme="dark"] .ptspark line, :root[data-theme="dark"] .ptspark path { stroke: #5BD08A; } :root[data-theme="dark"] .ptspark circle { fill: #5BD08A; }
-  .tracker li.done:hover .ptspark, .tracker li.done a:focus-visible .ptspark { opacity: 1; }
-  .tracker li.done:hover .ptspark path, .tracker li.done a:focus-visible .ptspark path { animation: ptDraw 1s ease-out forwards; }
-  .tracker li.done:hover .ptspark circle, .tracker li.done a:focus-visible .ptspark circle { animation: ptDot .25s ease-out .95s forwards; }
-  @keyframes ptDraw { to { stroke-dashoffset: 0; } }
-  @keyframes ptDot { to { opacity: 1; } }
-  @media (max-width: 760px), (hover: none) { .ptspark { display: none; } }
-  @media (prefers-reduced-motion: reduce) { .tracker li.done:hover .ptspark path { animation: none; stroke-dashoffset: 0; } .tracker li.done:hover .ptspark circle { animation: none; opacity: 1; } }
   .cupbtn { background: none; border: 0; padding: 0; margin: 0; color: var(--accent); cursor: pointer; display: inline-grid; place-items: center; border-radius: 6px; transition: transform .15s ease; }
   .cupbtn:hover { transform: rotate(-8deg); } .cupbtn:active { transform: scale(.92); }
   .cupbtn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
