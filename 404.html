@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found | Luke Schneider</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script>
+  try { var t = localStorage.getItem('theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+</script>
+<style>
+  :root { --bg: #FBFAFD; --ink: #14101F; --muted: #665F78; --line: #E4DFEE; --card: #FFFFFF; --accent: #57068C; --accent-ink: #FFFFFF; --soft: #F1E9F8; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme]) { --bg: #0F0B18; --ink: #F3EFFA; --muted: #A79FBB; --line: #2C2440; --card: #171226; --accent: #C29BF5; --accent-ink: #14101F; --soft: #221A36; } }
+  :root[data-theme="dark"] { --bg: #0F0B18; --ink: #F3EFFA; --muted: #A79FBB; --line: #2C2440; --card: #171226; --accent: #C29BF5; --accent-ink: #14101F; --soft: #221A36; }
+  :root[data-theme="ledger"] { --bg: #F4EFE4; --ink: #1B1914; --muted: #6A6257; --line: #E0D6C4; --card: #FFFCF5; --accent: #1D5C44; --accent-ink: #FFFFFF; --soft: #E6EEE5; }
+  :root[data-theme="terminal"] { --bg: #000000; --ink: #FF9F1C; --muted: #D49A52; --line: #3A2A12; --card: #0B0906; --accent: #FF9F1C; --accent-ink: #000000; --soft: #1A1208; }
+  :root[data-theme="terminal"] body, :root[data-theme="terminal"] body * { font-family: ui-monospace, Menlo, Consolas, monospace !important; }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Instrument Sans", system-ui, sans-serif; display: flex; flex-direction: column; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+
+  header { border-bottom: 1px solid var(--line); }
+  .wrap { width: min(100% - 2.5rem, 68rem); margin-inline: auto; }
+  header .wrap { min-height: 4rem; display: flex; align-items: center; }
+  .brand { display: inline-flex; align-items: center; gap: 0.6rem; font-weight: 600; text-decoration: none; }
+  .mark { width: 2rem; height: 2rem; border-radius: 0.55rem; display: grid; place-items: center; background: var(--accent); color: var(--accent-ink); font-family: "Instrument Serif", Georgia, serif; font-size: 1.35rem; line-height: 1; }
+
+  main { flex: 1; display: grid; place-items: center; padding: 4rem 0; }
+  .box { width: min(100% - 2.5rem, 34rem); text-align: center; }
+  .code { font-family: "Instrument Serif", Georgia, serif; font-size: clamp(6rem, 22vw, 9.5rem); line-height: 0.85; color: var(--accent); margin: 0 0 1.25rem; letter-spacing: -0.03em; }
+  h1 { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; font-size: clamp(2rem, 6vw, 2.6rem); line-height: 1.1; margin: 0 0 0.75rem; }
+  .lede { color: var(--muted); font-size: 1.05rem; line-height: 1.6; margin: 0 0 2.25rem; }
+
+  .go { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; margin: 0 0 1.5rem; }
+  .go a { display: flex; flex-direction: column; align-items: flex-start; gap: 0.15rem; padding: 0.9rem 1rem; border: 1px solid var(--line); border-radius: 0.9rem; background: var(--card); text-decoration: none; text-align: left; transition: border-color .2s ease, transform .2s ease; }
+  .go a:hover, .go a:focus-visible { border-color: var(--accent); transform: translateY(-2px); outline: none; }
+  .go b { font-weight: 600; font-size: 0.95rem; }
+  .go span { color: var(--muted); font-size: 0.8rem; }
+  .home { display: inline-flex; align-items: center; gap: 0.4rem; color: var(--accent); font-weight: 600; text-decoration: none; font-size: 0.95rem; }
+  .home:hover, .home:focus-visible { text-decoration: underline; text-underline-offset: 4px; }
+  @media (max-width: 520px) { .go { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+  <header>
+    <div class="wrap"><a class="brand" href="/"><span class="mark" aria-hidden="true">L</span>Luke Schneider</a></div>
+  </header>
+  <main>
+    <div class="box">
+      <p class="code" aria-hidden="true">404</p>
+      <h1>This page doesn't exist</h1>
+      <p class="lede">The link might be broken, or the page may have moved. Here are a few places to pick up from.</p>
+      <nav class="go" aria-label="Popular pages">
+        <a href="/#research"><b>Research</b><span>Defense and AI work</span></a>
+        <a href="/#market-wraps"><b>Market Wraps</b><span>Takes on the news</span></a>
+        <a href="/#contact"><b>Contact</b><span>Say hello</span></a>
+      </nav>
+      <a class="home" href="/">Go to the homepage <span aria-hidden="true">→</span></a>
+    </div>
+  </main>
+</body>
+</html>
