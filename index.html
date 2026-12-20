@@ -810,6 +810,18 @@
     .contact .contact-links .btn { padding: 0.95rem 1rem; font-size: 1rem; }
   }
   .contact .contact-links .btn { white-space: nowrap; }
+
+  :root[data-theme="terminal"] {
+    --bg: #000000; --ink: #FF9F1C; --muted: #D49A52; --line: #3A2A12;
+    --card: #0B0906; --accent: #FF9F1C; --accent-ink: #000000; --soft: #1A1208; --accent-2: #4FC3F7;
+  }
+  :root[data-theme="terminal"] body, :root[data-theme="terminal"] body * { font-family: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace !important; }
+  :root[data-theme="terminal"] h1 em, :root[data-theme="terminal"] .hx em { color: #4FC3F7; }
+  :root[data-theme="terminal"] h1, :root[data-theme="terminal"] .hx { letter-spacing: -0.04em; }
+  :root[data-theme="terminal"] body::after { mix-blend-mode: screen; opacity: 0.05; }
+  :root[data-theme="terminal"] .mv.up, :root[data-theme="terminal"] .tdone, :root[data-theme="terminal"] .kt-moves b.up, :root[data-theme="terminal"] .holdings.positions td.mv.up { color: #2BD67B; }
+  :root[data-theme="terminal"] .mv.down, :root[data-theme="terminal"] .kt-moves b.down, :root[data-theme="terminal"] .holdings.positions td.mv.down { color: #FF5C5C; }
+  :root[data-theme="terminal"] ::selection { background: #FF9F1C; color: #000; }
 </style>
 </head>
 <body>
@@ -1829,14 +1841,18 @@
   document.getElementById('yr').textContent = new Date().getFullYear();
   (function () {
     var root = document.documentElement;
-    var NAMES = { light: 'Light', dark: 'Dark', ledger: 'Ledger' }, tn = document.getElementById('themeName'), tmo;
+    var NAMES = { light: 'Light', dark: 'Dark', ledger: 'Ledger', terminal: 'Terminal' }, tn = document.getElementById('themeName'), tmo;
     function showName(t) { if (!tn) return; tn.textContent = NAMES[t] || 'Theme'; clearTimeout(tmo); tmo = setTimeout(function () { tn.textContent = 'Theme'; }, 1600); }
+    var clicks = 0, lastClick = 0;
     try { var saved = localStorage.getItem('theme'); if (saved) root.setAttribute('data-theme', saved); } catch (e) {}
     document.getElementById('themeBtn').addEventListener('click', function () {
       var current = root.getAttribute('data-theme') ||
         (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
       var order = ['light', 'dark', 'ledger'];
-      var next = order[(order.indexOf(current) + 1) % order.length];
+      var now = Date.now();
+      clicks = (now - lastClick < 650) ? clicks + 1 : 1; lastClick = now;
+      var next = (clicks >= 10 && current !== 'terminal') ? 'terminal' : order[(order.indexOf(current) + 1) % order.length];
+      if (next === 'terminal') clicks = 0;
       root.setAttribute('data-theme', next);
       showName(next);
       try { localStorage.setItem('theme', next); } catch (e) {}
